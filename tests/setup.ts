@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { afterEach, beforeEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 
@@ -11,6 +12,13 @@ export const SEED = "12345";
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
   useRouter: () => ({ back: vi.fn(), push: vi.fn() }),
+}));
+
+// Vite turns the profile photos into plain URL strings, which next/image
+// refuses without a width and height; a plain <img> keeps the same markup.
+vi.mock("next/image", () => ({
+  default: ({ src, alt, className }: { src: string; alt: string; className?: string }) =>
+    createElement("img", { src, alt, className }),
 }));
 
 beforeEach(() => {
