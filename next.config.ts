@@ -4,6 +4,7 @@ const isCapacitor = process.env.BUILD_TARGET === "capacitor";
 
 const nextConfig: NextConfig = {
   output: "export",
+  images: { unoptimized: true },
   ...(isCapacitor
     ? {}
     : {

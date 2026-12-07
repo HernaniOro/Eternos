@@ -2,6 +2,7 @@
 
 import { Profile } from "@/data/types";
 import Avatar from "./Avatar";
+import { avatarCredits } from "@/data/avatars/credits";
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -16,6 +17,8 @@ export default function ProfileHeader({
   postCount,
   onToggleFollow,
 }: ProfileHeaderProps) {
+  const credit = avatarCredits[profile.id];
+
   return (
     <div>
       {/* Banner */}
@@ -24,7 +27,7 @@ export default function ProfileHeader({
       <div className="px-4 pb-4">
         {/* Avatar */}
         <div className="-mt-10 mb-3 flex items-end justify-between">
-          <div className="border-4 border-black rounded-full">
+          <div className="relative border-4 border-black rounded-full">
             <Avatar profile={profile} size="lg" />
           </div>
           <button
@@ -48,6 +51,20 @@ export default function ProfileHeader({
         <p className="mt-2 text-[15px] text-zinc-300 leading-relaxed">
           {profile.bio}
         </p>
+
+        {credit && (
+          <p className="mt-2 text-xs text-zinc-600">
+            Foto: {credit.author} ·{" "}
+            <a
+              href={credit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-zinc-400"
+            >
+              {credit.license}, via Wikimedia Commons
+            </a>
+          </p>
+        )}
 
         <div className="mt-3 flex gap-4 text-sm">
           <span className="text-zinc-400">

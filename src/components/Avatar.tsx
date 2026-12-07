@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Profile } from "@/data/types";
+import { avatarPhotos } from "@/data/avatars";
 
 export default function Avatar({
   profile,
@@ -12,6 +14,18 @@ export default function Avatar({
     md: "w-10 h-10 text-sm",
     lg: "w-20 h-20 text-2xl",
   };
+
+  const photo = avatarPhotos[profile.id];
+
+  if (photo) {
+    return (
+      <Image
+        src={photo}
+        alt={profile.name}
+        className={`${sizeClasses[size]} rounded-full object-cover shrink-0`}
+      />
+    );
+  }
 
   return (
     <div
