@@ -1,9 +1,10 @@
 "use client";
 
-import { Post, UserState } from "@/data/types";
-import { posts as allPosts } from "@/data/posts";
-import { profiles } from "@/data/profiles";
-import PostCard from "./PostCard";
+import { UserState } from "@/shared/types";
+import { Post } from "@/features/messages/types";
+import { posts as allPosts } from "@/features/messages/posts";
+import PostCard from "@/features/messages/PostCard";
+import { profiles } from "@/features/profiles/profiles";
 
 interface FeedListProps {
   posts: Post[];

@@ -1,7 +1,15 @@
 import { describe, expect, test } from "vitest";
 import { STORAGE_KEY, storedState } from "./helpers";
 
-const storage = () => import("@/lib/storage");
+const storage = async () => ({
+  ...(await import("@/shared/userState")),
+  ...(await import("@/features/likes/toggleLike")),
+  ...(await import("@/features/saves/toggleSave")),
+  ...(await import("@/features/shares/recordShare")),
+  ...(await import("@/features/hide/hidePost")),
+  ...(await import("@/features/follows/toggleFollow")),
+  ...(await import("@/features/profiles/recordProfileClick")),
+});
 
 describe("reading the saved state", () => {
   test("a phone with nothing saved reads the empty state", async () => {

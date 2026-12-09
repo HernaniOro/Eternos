@@ -1,45 +1,7 @@
-import { Post, UserState } from "@/data/types";
-import { posts as allPosts } from "@/data/posts";
-
-// ── Session seed: controls shuffle order ──
-// Same seed = same order. Call refreshSeed() to get a fresh shuffle.
-let _sessionSeed: number | null = null;
-function getSessionSeed(): number {
-  if (_sessionSeed !== null) return _sessionSeed;
-  if (typeof window !== "undefined") {
-    const stored = sessionStorage.getItem("eternos-seed");
-    if (stored) {
-      _sessionSeed = parseInt(stored, 10);
-    } else {
-      _sessionSeed = Math.floor(Math.random() * 2147483647);
-      sessionStorage.setItem("eternos-seed", _sessionSeed.toString());
-    }
-  } else {
-    _sessionSeed = 42;
-  }
-  return _sessionSeed!;
-}
-
-/** Generate a new seed → next rankFeed() call produces a fresh order */
-export function refreshSeed(): void {
-  _sessionSeed = Math.floor(Math.random() * 2147483647);
-  if (typeof window !== "undefined") {
-    sessionStorage.setItem("eternos-seed", _sessionSeed.toString());
-  }
-}
-
-// Deterministic pseudo-random seeded by (session + post ID)
-// Same session = same order. New session (reopen browser) = new shuffle.
-function seededRandom(seed: string): number {
-  const sessionSeed = getSessionSeed();
-  let hash = sessionSeed;
-  for (let i = 0; i < seed.length; i++) {
-    const char = seed.charCodeAt(i);
-    hash = (hash << 5) - hash + char;
-    hash |= 0;
-  }
-  return (Math.abs(hash) % 10000) / 10000;
-}
+import { Post } from "@/features/messages/types";
+import { posts as allPosts } from "@/features/messages/posts";
+import { seededRandom } from "@/features/refresh/seed";
+import { UserState } from "@/shared/types";
 
 /**
  * ═══════════════════════════════════════════════════════════════
@@ -312,25 +274,4 @@ export function rankFeed(userState: UserState): Post[] {
   scored.sort((a, b) => b.score - a.score);
 
   return scored.map((s) => s.post);
-}
-
-/**
- * Get posts for a specific profile, sorted by date (newest first)
- */
-export function getProfilePosts(authorId: string): Post[] {
-  return allPosts
-    .filter((p) => p.authorId === authorId)
-    .sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
-}
-
-/**
- * Get saved posts in order
- */
-export function getSavedPosts(userState: UserState): Post[] {
-  return userState.saved
-    .map((id) => allPosts.find((p) => p.id === id))
-    .filter((p): p is Post => p !== undefined);
 }

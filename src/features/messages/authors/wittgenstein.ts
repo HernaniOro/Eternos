@@ -1,0 +1,15 @@
+import type { Post } from "../types";
+import { daysAgo } from "../daysAgo";
+
+export const wittgensteinPosts: Post[] = [
+  { id: "lw-01", authorId: "wittgenstein", content: "Sobre o que não se pode falar, deve-se calar. Não porque o inefável não exista — mas porque a linguagem tem limites. E o que mais importa mora além desses limites.", tag: "Veracidade", type: "citacao", createdAt: daysAgo(2) },
+  { id: "lw-02", authorId: "wittgenstein", content: "Os limites da minha linguagem são os limites do meu mundo. Não metáfora — descrição. Quem não tem vocabulário para a virtude não consegue ver a virtude quando ela aparece.", tag: "Logos", type: "micro-argumento", createdAt: daysAgo(7) },
+  { id: "lw-03", authorId: "wittgenstein", content: "O significado é o uso. A palavra \"bom\" não aponta para uma qualidade abstrata — funciona dentro de práticas de vida. O spoudaios de Aristóteles é o falante nativo da linguagem moral.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(12) },
+  { id: "lw-04", authorId: "wittgenstein", content: "A filosofia não é doutrina — é atividade. O resultado não é proposições filosóficas, mas esclarecimento de proposições. A confusão filosófica é sempre confusão gramatical disfarçada.", tag: "Estudiosidade", type: "micro-argumento", createdAt: daysAgo(17) },
+  { id: "lw-05", authorId: "wittgenstein", content: "Deus, se existe, não está nos fenômenos do mundo — está no fato de que o mundo existe. O místico não é o como do mundo, mas o que do mundo.", tag: "Religião", type: "micro-argumento", createdAt: daysAgo(22) },
+  { id: "lw-06", authorId: "wittgenstein", content: "A forma de vida antecede a linguagem. Antes de aprender as palavras da virtude, você precisa viver com pessoas virtuosas. O habitus aristotélico é a forma de vida que torna a linguagem moral compreensível.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(27) },
+  { id: "lw-07", authorId: "wittgenstein", content: "A ética não pode ser dita — apenas mostrada. Aquino tentaria dizer que eu errei aqui. Mas talvez ambos tenhamos razão: a ética tem um núcleo vivido que precede e excede o dizível.", tag: "Convergência", type: "micro-argumento", createdAt: daysAgo(32) },
+  { id: "lw-08", authorId: "wittgenstein", content: "Quando a vida se torna difícil de suportar, pensamos numa mudança de condição. Mas a mais importante das mudanças — a mudança de nossa atitude — raramente nos ocorre.", tag: "A Escolha Fundamental", type: "micro-argumento", createdAt: daysAgo(37) },
+  { id: "lw-09", authorId: "wittgenstein", content: "Não existe um único método filosófico, embora haja métodos — como há diferentes terapias. A filosofia como terapia: diagnostica mal-entendidos da linguagem que produzem angústia existencial.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(42) },
+  { id: "lw-10", authorId: "wittgenstein", content: "Que tipo de progresso é este — que levou a descoberta da física atômica, mas não a sabedoria para impedir que nos destruamos com ela? Ciência sem ética é poder sem direção.", tag: "Sabedoria", type: "provocacao", createdAt: daysAgo(47) },
+];

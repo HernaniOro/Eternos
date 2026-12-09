@@ -1,31 +1,25 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
-import Sidebar from "@/components/Sidebar";
-import RightPanel from "@/components/RightPanel";
-import FeedList from "@/components/FeedList";
-import { UserState, Post } from "@/data/types";
-import {
-  getUserState,
-  defaultState,
-  toggleFollow,
-  toggleLike,
-  toggleSave,
-  recordShare,
-  hidePost,
-} from "@/lib/storage";
-import { rankFeed } from "@/lib/algorithm";
+import { useState, useEffect, useCallback } from "react";
+import Sidebar from "@/shared/components/Sidebar";
+import RightPanel from "@/features/follows/RightPanel";
+import FeedList from "@/features/feed/FeedList";
+import { Post } from "@/features/messages/types";
+import { getUserState } from "@/shared/userState";
+import { useUserState } from "@/shared/useUserState";
+import { toggleFollow } from "@/features/follows/toggleFollow";
+import { toggleLike } from "@/features/likes/toggleLike";
+import { toggleSave } from "@/features/saves/toggleSave";
+import { recordShare } from "@/features/shares/recordShare";
+import { hidePost } from "@/features/hide/hidePost";
+import { rankFeed } from "@/features/feed/rankFeed";
 
 export default function HomePage() {
-  const [userState, setUserState] = useState<UserState>(defaultState);
+  const { userState, setUserState, mounted } = useUserState();
   const [feed, setFeed] = useState<Post[]>([]);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const state = getUserState();
-    setUserState(state);
-    setFeed(rankFeed(state));
-    setMounted(true);
+    setFeed(rankFeed(getUserState()));
   }, []);
 
   // Called by Sidebar when user clicks "Início" — reshuffles the feed
@@ -33,31 +27,31 @@ export default function HomePage() {
     const state = getUserState();
     setUserState(state);
     setFeed(rankFeed(state));
-  }, []);
+  }, [setUserState]);
 
   const handleLike = useCallback((postId: string) => {
     setUserState(toggleLike(postId));
-  }, []);
+  }, [setUserState]);
 
   const handleSave = useCallback((postId: string) => {
     setUserState(toggleSave(postId));
-  }, []);
+  }, [setUserState]);
 
   const handleShare = useCallback((postId: string) => {
     setUserState(recordShare(postId));
-  }, []);
+  }, [setUserState]);
 
   const handleHide = useCallback((postId: string) => {
     const newState = hidePost(postId);
     setUserState(newState);
     setFeed((prev) => prev.filter((p) => p.id !== postId));
-  }, []);
+  }, [setUserState]);
 
   const handleToggleFollow = useCallback((profileId: string) => {
     const newState = toggleFollow(profileId);
     setUserState(newState);
     setFeed(rankFeed(newState));
-  }, []);
+  }, [setUserState]);
 
   return (
     <div className="flex justify-center min-h-screen">

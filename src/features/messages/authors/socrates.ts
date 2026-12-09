@@ -1,0 +1,26 @@
+import type { Post } from "../types";
+import { daysAgo } from "../daysAgo";
+
+export const socratesPosts: Post[] = [
+  { id: "so-01", authorId: "socrates", content: "Só sei que nada sei — e isso me torna mais sábio do que os que pensam saber. O primeiro passo do conhecimento é reconhecer o que falta.", tag: "Humildade", type: "citacao", createdAt: daysAgo(0) },
+  { id: "so-02", authorId: "socrates", content: "Uma vida não examinada não vale a pena ser vivida. Não disse perfeita. Disse examinada. O vício que se conhece já começou a morrer.", tag: "Prudência", type: "citacao", createdAt: daysAgo(5) },
+  { id: "so-03", authorId: "socrates", content: "Atenas me ofereceu a vida se eu parasse de perguntar. Preferi a cicuta. Uma vida comprada com silêncio sobre a verdade não é vida — é sobrevivência.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(10) },
+  { id: "so-04", authorId: "socrates", content: "Eu não ensino nada. Faço perguntas — e as pessoas descobrem que já sabiam. O conhecimento não entra de fora; é parido de dentro. Eu sou apenas a parteira.", tag: "Estudiosidade", type: "analogia", createdAt: daysAgo(15) },
+  { id: "so-05", authorId: "socrates", content: "Os que me acusam dizem que corrompo a juventude. Na verdade, ensino-a a perguntar. E perguntar incomoda quem construiu a vida sobre respostas que nunca examinou.", tag: "Veracidade", type: "micro-argumento", createdAt: daysAgo(20) },
+  { id: "so-06", authorId: "socrates", content: "É melhor sofrer injustiça do que cometê-la. Quem sofre perde algo externo. Quem comete perde a alma. E da alma não se faz reposição.", tag: "Justiça", type: "micro-argumento", createdAt: daysAgo(25) },
+  { id: "so-07", authorId: "socrates", content: "O homem que pensa que sabe tudo não aprende nada. Eu interrogo não para humilhar — para libertar. A pergunta certa desfaz certezas falsas.", tag: "Docilidade", type: "micro-argumento", createdAt: daysAgo(3) },
+  { id: "so-08", authorId: "socrates", content: "Cuidado com a esterilidade de uma vida ocupada. Correr de um lado para o outro sem parar para perguntar \"para quê?\" é a forma mais eficiente de desperdiçar uma vida.", tag: "Temperança", type: "provocacao", createdAt: daysAgo(8) },
+  { id: "so-09", authorId: "socrates", content: "Meus acusadores matarão meu corpo, mas não minha pergunta. Ela continuará ecoando em cada mente honesta que se recusar a aceitar o não-examinado.", tag: "Perseverança", type: "micro-argumento", createdAt: daysAgo(13) },
+  { id: "so-10", authorId: "socrates", content: "Se a morte é um sono sem sonhos, então é um ganho — pois mesmo um rei não se lembra de noite melhor. Se é passagem para outro lugar, encontrarei Homero. De ambas as formas, não temo.", tag: "Esperança", type: "micro-argumento", createdAt: daysAgo(18) },
+  { id: "so-11", authorId: "socrates", content: "Todos querem me dizer o que é virtude. Quando pergunto \"o que é?\", respondem com exemplos. Exemplos não são definição. A virtude existe antes do exemplo — se não, como reconhecê-lo?", tag: "Sabedoria", type: "micro-argumento", createdAt: daysAgo(23) },
+  { id: "so-12", authorId: "socrates", content: "Eu poderia ter fugido. Críton tinha tudo preparado. Mas obedecer à lei quando ela me favorece e desobedecer quando me condena — isso não é justiça. É conveniência.", tag: "Justiça", type: "micro-argumento", createdAt: daysAgo(28) },
+];
+
+export const socratesMorePosts: Post[] = [
+  { id: "so-13", authorId: "socrates", content: "Examino a minha vida e a dos outros não por crueldade, mas porque a vida não examinada não vale a pena ser vivida. Não é arrogância — é a única honestidade que me parece possível.", tag: "Estudiosidade", type: "micro-argumento", createdAt: daysAgo(33) },
+  { id: "so-14", authorId: "socrates", content: "Platão escreve sobre mim de forma belíssima. Mas devo confessar: algumas das doutrinas que ele me atribui — especialmente sobre as Formas — não sei se são minhas. Ele me supera, e a gratidão me impede de reclamar.", tag: "Veracidade", type: "micro-argumento", createdAt: daysAgo(34) },
+  { id: "so-15", authorId: "socrates", content: "Não cobrei nunca pelo ensino. Por quê? Porque não sabia o suficiente para cobrar. O sofista cobra porque vende certeza. Eu só tinha perguntas — e perguntas são de graça.", tag: "Estudiosidade", type: "micro-argumento", createdAt: daysAgo(35) },
+  { id: "so-16", authorId: "socrates", content: "A daimon me dizia quando não fazer algo — nunca quando fazer. A consciência opera assim: não conduz ao bem diretamente; impede o mal. O que é positivo, a razão deve conquistar.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(36) },
+  { id: "so-17", authorId: "socrates", content: "Atenas me condena por corromper a juventude. Mas a juventude que eu 'corrompi' são os jovens que aprenderam a perguntar 'por quê?' A cidade que não suporta essa pergunta já decaiu — e não sabe.", tag: "Fortaleza", type: "provocacao", createdAt: daysAgo(37) },
+  { id: "so-18", authorId: "socrates", content: "Morrer é ir para um lugar onde não haverá juízes injustos. Ou é o sono eterno sem sonho — que tampouco é mal. Num caso ganho o julgamento verdadeiro; no outro, repouso. Não temo os dois.", tag: "Esperança", type: "micro-argumento", createdAt: daysAgo(38) },
+];

@@ -1,25 +1,3 @@
-export interface Profile {
-  id: string;
-  name: string;
-  handle: string;
-  bio: string;
-  era: string;
-  category: "biblico" | "filosofo" | "teologo" | "escritor" | "cientista" | "contemporaneo";
-  avatar: string; // initials or emoji fallback
-  accentColor: string; // tailwind color class
-}
-
-export interface Post {
-  id: string;
-  authorId: string;
-  content: string;
-  tag: string; // virtude or principle
-  type: "citacao" | "espelho" | "provocacao" | "micro-argumento" | "analogia";
-  createdAt: string; // ISO date for sorting
-  replyTo?: string;       // post ID this replies to
-  replyToHandle?: string; // @handle of the original author (for display)
-}
-
 // ── Engagement tracking (inspired by Twitter's Real Graph) ──
 
 export interface EngagementEvent {

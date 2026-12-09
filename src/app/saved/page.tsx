@@ -1,28 +1,23 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import Sidebar from "@/components/Sidebar";
-import FeedList from "@/components/FeedList";
-import { UserState } from "@/data/types";
-import { getUserState, toggleLike, toggleSave, defaultState } from "@/lib/storage";
-import { getSavedPosts } from "@/lib/algorithm";
+import { useCallback } from "react";
+import Sidebar from "@/shared/components/Sidebar";
+import { useUserState } from "@/shared/useUserState";
+import FeedList from "@/features/feed/FeedList";
+import { toggleLike } from "@/features/likes/toggleLike";
+import { toggleSave } from "@/features/saves/toggleSave";
+import { getSavedPosts } from "@/features/saves/getSavedPosts";
 
 export default function SavedPage() {
-  const [userState, setUserState] = useState<UserState>(defaultState);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setUserState(getUserState());
-    setMounted(true);
-  }, []);
+  const { userState, setUserState, mounted } = useUserState();
 
   const handleLike = useCallback((postId: string) => {
     setUserState(toggleLike(postId));
-  }, []);
+  }, [setUserState]);
 
   const handleSave = useCallback((postId: string) => {
     setUserState(toggleSave(postId));
-  }, []);
+  }, [setUserState]);
 
   const savedPosts = mounted ? getSavedPosts(userState) : [];
 

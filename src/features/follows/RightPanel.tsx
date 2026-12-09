@@ -1,9 +1,10 @@
 "use client";
 
-import { profiles } from "@/data/profiles";
-import { UserState } from "@/data/types";
-import Avatar from "./Avatar";
 import Link from "next/link";
+import { UserState } from "@/shared/types";
+import { profiles } from "@/features/profiles/profiles";
+import Avatar from "@/features/profiles/Avatar";
+import FollowButton from "./FollowButton";
 
 interface RightPanelProps {
   userState: UserState;
@@ -46,12 +47,7 @@ export default function RightPanel({
                 {profile.handle}
               </span>
             </div>
-            <button
-              onClick={() => onToggleFollow(profile.id)}
-              className="px-4 py-1.5 text-sm font-bold rounded-full bg-zinc-100 text-black hover:bg-zinc-300 transition-colors shrink-0"
-            >
-              Seguir
-            </button>
+            <FollowButton isFollowing={false} onToggle={() => onToggleFollow(profile.id)} placement="suggestion" />
           </div>
         ))}
         {suggestions.length > 5 && (

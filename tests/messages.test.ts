@@ -13,8 +13,8 @@ const AUTHOR_COUNTS: Record<string, number> = {
 };
 
 async function load() {
-  const { posts } = await import("@/data/posts");
-  const { profiles } = await import("@/data/profiles");
+  const { posts } = await import("@/features/messages/posts");
+  const { profiles } = await import("@/features/profiles/profiles");
   return { posts, profiles };
 }
 

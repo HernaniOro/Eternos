@@ -1,21 +1,19 @@
 "use client";
 
-import { useState, useEffect, useCallback, use } from "react";
+import { useEffect, useCallback, use } from "react";
 import { useRouter } from "next/navigation";
-import Sidebar from "@/components/Sidebar";
-import FeedList from "@/components/FeedList";
-import ProfileHeader from "@/components/ProfileHeader";
-import { profiles } from "@/data/profiles";
-import { UserState } from "@/data/types";
-import {
-  getUserState,
-  toggleFollow,
-  toggleLike,
-  toggleSave,
-  recordShare,
-  recordProfileClick,
-} from "@/lib/storage";
-import { getProfilePosts } from "@/lib/algorithm";
+import Sidebar from "@/shared/components/Sidebar";
+import { emptyUserState } from "@/shared/userState";
+import { useUserState } from "@/shared/useUserState";
+import FeedList from "@/features/feed/FeedList";
+import ProfileHeader from "@/features/profiles/ProfileHeader";
+import { profiles } from "@/features/profiles/profiles";
+import { recordProfileClick } from "@/features/profiles/recordProfileClick";
+import { getProfilePosts } from "@/features/profiles/getProfilePosts";
+import { toggleFollow } from "@/features/follows/toggleFollow";
+import { toggleLike } from "@/features/likes/toggleLike";
+import { toggleSave } from "@/features/saves/toggleSave";
+import { recordShare } from "@/features/shares/recordShare";
 
 export default function ProfilePage({
   params,
@@ -26,44 +24,32 @@ export default function ProfilePage({
   const router = useRouter();
   const profile = profiles.find((p) => p.id === id);
 
-  const [userState, setUserState] = useState<UserState>({
-    following: [],
-    liked: [],
-    saved: [],
-    shared: [],
-    authorEngagement: {},
-    tagAffinity: {},
-    hidden: [],
-    engagementLog: [],
-  });
-  const [mounted, setMounted] = useState(false);
+  const { userState, setUserState, mounted } = useUserState(emptyUserState());
 
   useEffect(() => {
-    setUserState(getUserState());
-    setMounted(true);
     // Record profile click (Twitter: 12.0 weight — "Good Profile Click")
     if (id) {
       setUserState(recordProfileClick(id));
     }
-  }, [id]);
+  }, [id, setUserState]);
 
   const handleLike = useCallback((postId: string) => {
     setUserState(toggleLike(postId));
-  }, []);
+  }, [setUserState]);
 
   const handleSave = useCallback((postId: string) => {
     setUserState(toggleSave(postId));
-  }, []);
+  }, [setUserState]);
 
   const handleShare = useCallback((postId: string) => {
     setUserState(recordShare(postId));
-  }, []);
+  }, [setUserState]);
 
   const handleToggleFollow = useCallback(() => {
     if (profile) {
       setUserState(toggleFollow(profile.id));
     }
-  }, [profile]);
+  }, [profile, setUserState]);
 
   if (!profile) {
     return (

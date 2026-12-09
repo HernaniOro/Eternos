@@ -1,0 +1,15 @@
+import type { Post } from "../types";
+import { daysAgo } from "../daysAgo";
+
+export const joaobatistaPosts: Post[] = [
+  { id: "jb-01", authorId: "joaobatista", content: "Metanoia — não arrependimento superficial, mas mudança de mente. Não \"lamento o que fiz\" mas \"percebi que estava errado na estrutura toda\". Não basta mudar o comportamento: muda o que o governa.", tag: "A Escolha Fundamental", type: "micro-argumento", createdAt: daysAgo(2) },
+  { id: "jb-02", authorId: "joaobatista", content: "É preciso que ele cresça e eu diminua. A frase mais difícil que já disse. E a mais necessária. Quem não consegue diminuir para que o bem cresça ainda está no centro do próprio mundo.", tag: "Humildade", type: "citacao", createdAt: daysAgo(6) },
+  { id: "jb-03", authorId: "joaobatista", content: "Eis o Cordeiro de Deus. Três palavras que respondem a pergunta de Isaac no monte Moriá: onde está o cordeiro? Dois mil anos depois, eu apontei.", tag: "Logos", type: "micro-argumento", createdAt: daysAgo(10) },
+  { id: "jb-04", authorId: "joaobatista", content: "Não sou digno de desatar a correia de sua sandália. Não é falsa humildade — é mensuração precisa. A humildade não é se diminuir abaixo do real; é se dimensionar pelo real.", tag: "Humildade", type: "micro-argumento", createdAt: daysAgo(14) },
+  { id: "jb-05", authorId: "joaobatista", content: "Fui preso por dizer a Herodes que não lhe era lícito ter a mulher do seu irmão. Não era julgamento — era verdade. A veracidade não negocia com o poder. Por isso o poder não a suporta.", tag: "Veracidade", type: "micro-argumento", createdAt: daysAgo(18) },
+  { id: "jb-06", authorId: "joaobatista", content: "Produzi frutos dignos de metanoia. Não basta dizer que mudou — mostre pelos frutos. A conversão que não muda o comportamento concreto é sentimento, não transformação.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(22) },
+  { id: "jb-07", authorId: "joaobatista", content: "Já o machado está posto à raiz das árvores. Toda árvore que não der bom fruto será cortada. Não é ameaça — é descrição da estrutura. O que não cumpre seu fim se elimina por si.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(26) },
+  { id: "jb-08", authorId: "joaobatista", content: "Vim como testemunha da Luz — não como a Luz. Saber o que você é e o que não é é a forma mais precisa de humildade. Testemunha que se torna protagonista trai a missão.", tag: "Humildade", type: "micro-argumento", createdAt: daysAgo(30) },
+  { id: "jb-09", authorId: "joaobatista", content: "Na prisão, enviei perguntar: 'É você o que há de vir?' Não era dúvida de fé — era pergunta de quem está sozinho no escuro e quer ter certeza. A fé permite a pergunta honesta.", tag: "Fé", type: "micro-argumento", createdAt: daysAgo(34) },
+  { id: "jb-10", authorId: "joaobatista", content: "Vivi no deserto, comi gafanhotos e mel silvestre. Não por ascetismo de exibição — porque nada do mundo deveria me pertencer enquanto minha missão era apontar para Outro.", tag: "Temperança", type: "micro-argumento", createdAt: daysAgo(38) },
+];
