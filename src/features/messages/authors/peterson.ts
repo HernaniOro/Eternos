@@ -1,0 +1,25 @@
+import type { Post } from "../types";
+import { daysAgo } from "../daysAgo";
+
+export const petersonPosts: Post[] = [
+  { id: "jp-01", authorId: "peterson", content: "Não seja inofensivo — seja perigoso e controlado. O homem que não pode fazer mal a ninguém não é bom; é fraco. A virtude é a escolha de quem tem opções.", tag: "Mansidão", type: "micro-argumento", createdAt: daysAgo(0) },
+  { id: "jp-02", authorId: "peterson", content: "Compare-se com quem você era ontem, não com quem outra pessoa é hoje. O jogo é ser melhor do que a versão anterior de si mesmo.", tag: "Magnanimidade", type: "provocacao", createdAt: daysAgo(5) },
+  { id: "jp-03", authorId: "peterson", content: "Arrume seu quarto. Parece trivial, mas não é. Se você não consegue organizar o espaço ao seu redor, que arrogância é querer consertar o mundo?", tag: "Prudência", type: "provocacao", createdAt: daysAgo(10) },
+  { id: "jp-04", authorId: "peterson", content: "O sofrimento é inevitável. O significado é o antídoto. Quem tem um porquê suporta qualquer como. Isso não é otimismo — é a estrutura da realidade.", tag: "Paciência", type: "micro-argumento", createdAt: daysAgo(15) },
+  { id: "jp-05", authorId: "peterson", content: "A pessoa mais perigosa é aquela que não tem nada a perder. Se você não construiu nada, destruir não custa nada. A responsabilidade te ancora na realidade.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(20) },
+  { id: "jp-06", authorId: "peterson", content: "Evitar o difícil multiplica o medo. Enfrentá-lo produz paz. Cada pequeno ato de suportar treina o habitus. A fortaleza é infraestrutura — sem ela nenhuma outra virtude se sustenta.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(25) },
+  { id: "jp-07", authorId: "peterson", content: "Dizer a verdade — ou pelo menos não mentir. É mais fácil do que parece e mais difícil do que imaginam. Cada mentira pequena corrói o solo onde você pisa.", tag: "Veracidade", type: "provocacao", createdAt: daysAgo(3) },
+  { id: "jp-08", authorId: "peterson", content: "As pessoas não têm ideias — as ideias têm pessoas. Quando você não examina suas crenças, elas te usam como veículo. A estudiosidade é o antídoto contra a possessão ideológica.", tag: "Estudiosidade", type: "micro-argumento", createdAt: daysAgo(8) },
+  { id: "jp-09", authorId: "peterson", content: "A geração mimada não é fraca porque quer — é fraca porque ninguém exigiu dela. Falta de exigência é a crueldade mais disfarçada que existe.", tag: "Fortaleza", type: "provocacao", createdAt: daysAgo(13) },
+  { id: "jp-10", authorId: "peterson", content: "Se você não pode nem se defender, sua bondade é suspeita. Pode ser simplesmente fraqueza esperando a oportunidade de se tornar tirania. Integre sua sombra.", tag: "Mansidão", type: "provocacao", createdAt: daysAgo(18) },
+  { id: "jp-11", authorId: "peterson", content: "A autoestima não se constrói com elogios — se constrói com competência. Faça algo difícil. Repita. Melhore. A confiança nasce da evidência de que você pode.", tag: "Magnanimidade", type: "micro-argumento", createdAt: daysAgo(23) },
+  { id: "jp-12", authorId: "peterson", content: "A preferência temporal baixa é temperança medida em economia. Quem governa o apetite pelo imediato constrói algo que dura. Quem cede ao imediato, consome o futuro.", tag: "Temperança", type: "micro-argumento", createdAt: daysAgo(28) },
+];
+
+export const petersonMorePosts: Post[] = [
+  { id: "jp-13", authorId: "peterson", content: "A acédia moderna não parece acédia. Parece cinismo. O acédico contemporâneo não diz 'não quero o bem' — diz 'não existe o bem'. É o mesmo recuo, com vocabulário pós-moderno.", tag: "Acédia", type: "micro-argumento", createdAt: daysAgo(33) },
+  { id: "jp-14", authorId: "peterson", content: "Você não é um vaso de ansiedade e trauma. Você é um ser capaz de carregar o peso do mundo — se estiver em pé. Limpe o seu quarto. Não como metáfora. Literalmente. A ordem exterior educa a interior.", tag: "Prudência", type: "provocacao", createdAt: daysAgo(34) },
+  { id: "jp-15", authorId: "peterson", content: "O Deus bíblico não é um vovô benigno. É o Ser que exige que você enfrente o dragão. Abraão foi chamado a sacrificar o filho. Moisés foi chamado para confrontar o Faraó. Jonas foi chamado a Nínive. A vocação é sempre assustadora.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(35) },
+  { id: "jp-16", authorId: "peterson", content: "A ideologia é a substituição da complexidade pela simplicidade totalitária. O ideólogo vê o mundo em dois — os salvadores e os culpados. Tomás via o mundo em graus, em proporções, em distinções. Um liberta; o outro condena.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(36) },
+  { id: "jp-17", authorId: "peterson", content: "O mito do Dragão é universal porque capta algo real: há um tesouro guardado por um monstro, e alguém tem que enfrentá-lo. A questão não é 'existe o dragão?' — é 'você vai enfrentá-lo?'", tag: "Fortaleza", type: "analogia", createdAt: daysAgo(37) },
+];

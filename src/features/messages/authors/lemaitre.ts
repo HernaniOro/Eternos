@@ -1,0 +1,15 @@
+import type { Post } from "../types";
+import { daysAgo } from "../daysAgo";
+
+export const lemaitrePosts: Post[] = [
+  { id: "gl-01", authorId: "lemaitre", content: "Derivei matematicamente que o universo está se expandindo. Isso significa que havia um momento em que tudo estava concentrado num ponto primordial. Encontrei o Gênesis no fim das equações.", tag: "Convergência", type: "micro-argumento", createdAt: daysAgo(2) },
+  { id: "gl-02", authorId: "lemaitre", content: "Sou padre e sou cientista. Não vejo conflito — vejo dois métodos de ler o mesmo livro. A física lê a gramática; a teologia lê o sentido. Ambas precisam do texto.", tag: "Estudiosidade", type: "micro-argumento", createdAt: daysAgo(7) },
+  { id: "gl-03", authorId: "lemaitre", content: "Einstein resistiu à minha teoria por razões filosóficas — achava o universo estático mais elegante. Mas a realidade não se curva à elegância do observador. A elegância se submete ao real.", tag: "Veracidade", type: "micro-argumento", createdAt: daysAgo(12) },
+  { id: "gl-04", authorId: "lemaitre", content: "O universo começou com um 'átomo primordial' — um ponto de densidade infinita que explodiu em espaço, tempo e matéria. Não é metáfora: é o que as equações dizem. E elas não mentem.", tag: "Logos", type: "micro-argumento", createdAt: daysAgo(17) },
+  { id: "gl-05", authorId: "lemaitre", content: "Pedi a Einstein que não misturasse física e teologia em público. Não porque sejam incompatíveis — mas porque a confusão metodológica prejudica ambas. Cada verdade tem seu método.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(22) },
+  { id: "gl-06", authorId: "lemaitre", content: "Investigar a natureza é um ato de adoração. O cientista que contempla a ordem do cosmo está diante da obra — não do Artista, mas de sua assinatura. E assinaturas revelam o artista.", tag: "Religião", type: "micro-argumento", createdAt: daysAgo(27) },
+  { id: "gl-07", authorId: "lemaitre", content: "O Big Bang não é prova de Deus — é consistente com Ele. A ciência descreve o como; a teologia pergunta o porquê. Confundir os dois é usar o microscópio para medir a bondade.", tag: "Estudiosidade", type: "micro-argumento", createdAt: daysAgo(32) },
+  { id: "gl-08", authorId: "lemaitre", content: "Fui padre primeiro, cientista depois — e os dois alimentaram um ao outro. A fé que o cosmo tem estrutura racional me autorizou a buscá-la. A ciência que encontrei aprofundou a fé.", tag: "Fé", type: "micro-argumento", createdAt: daysAgo(37) },
+  { id: "gl-09", authorId: "lemaitre", content: "O universo tem história. Não é eterno nem estático. Tem um começo — e começos têm causas. A questão da causa primeira é filosófica, não científica. Mas a física abriu a pergunta.", tag: "Logos", type: "micro-argumento", createdAt: daysAgo(42) },
+  { id: "gl-10", authorId: "lemaitre", content: "Que alívio encontrar as leis do universo inscritas em equações matemáticas! A matemática é a linguagem em que Deus escreveu o universo — Galileu disse; eu vi.", tag: "Convergência", type: "micro-argumento", createdAt: daysAgo(47) },
+];

@@ -1,0 +1,15 @@
+import type { Post } from "../types";
+import { daysAgo } from "../daysAgo";
+
+export const jeremiasPosts: Post[] = [
+  { id: "jr-01", authorId: "jeremias", content: "Maldito o homem que confia no homem e faz da carne o seu braço. Nenhum ser finito pode suportar o peso de ser fundamento. Quem tenta — líder ou ídolo — acabará sendo esmagado por quem o sustenta.", tag: "Religião", type: "citacao", createdAt: daysAgo(2) },
+  { id: "jr-02", authorId: "jeremias", content: "Sacrificavam filhos a Baal — o que Deus nunca ordenou, nunca pensou. A diferença entre o Deus de Abraão e o ídolo não é teológica: é moral. Deus para a mão. Baal nunca para.", tag: "A Escolha Fundamental", type: "micro-argumento", createdAt: daysAgo(7) },
+  { id: "jr-03", authorId: "jeremias", content: "Fui chamado a pregar o que ninguém queria ouvir. Reclamei com Deus: \"enganaste-me.\" Mas a palavra era fogo nos ossos — não conseguia calar. A vocação que queima por dentro não é escolhida.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(12) },
+  { id: "jr-04", authorId: "jeremias", content: "Escreverei minha lei no coração deles — diz o Senhor. Não em tábuas de pedra: no coração. A nova aliança não é lei externa que coage; é lei interna que transforma. Aquino chamará isso de graça.", tag: "Graça", type: "micro-argumento", createdAt: daysAgo(17) },
+  { id: "jr-05", authorId: "jeremias", content: "O coração humano é enganoso acima de tudo. Não é pessimismo — é diagnóstico. Quem não desconfia da própria vontade enquanto não foi purificada é ingênuo sobre a extensão do problema.", tag: "Humildade", type: "micro-argumento", createdAt: daysAgo(22) },
+  { id: "jr-06", authorId: "jeremias", content: "Antes de te formar no ventre, te conheci; antes de sair da madre, te consagrei. A vocação antecede a consciência de si. Você não inventa quem é — descobre.", tag: "A Escolha Fundamental", type: "micro-argumento", createdAt: daysAgo(27) },
+  { id: "jr-07", authorId: "jeremias", content: "Buscai o bem da cidade para onde vos deportei. Rezai por ela — porque no seu bem estará o vosso bem. A sabedoria política: o bem comum não é renúncia do bem próprio, é sua condição.", tag: "Justiça", type: "micro-argumento", createdAt: daysAgo(32) },
+  { id: "jr-08", authorId: "jeremias", content: "Chorei tanto que os meus olhos estão esgotados. A dor do profeta não é fraqueza — é amor que recusa a anestesia. Quem não chora pelo mal não o levou a sério.", tag: "Misericórdia", type: "micro-argumento", createdAt: daysAgo(37) },
+  { id: "jr-09", authorId: "jeremias", content: "Decidiram matar-me porque falei a verdade. Jogaram-me no poço de lama. A perseguição do profeta não é anomalia histórica — é a resposta padrão do poder à verdade que o ameaça.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(42) },
+  { id: "jr-10", authorId: "jeremias", content: "Eu sei os planos que tenho para vós — planos de paz, não de mal. Disse isso a um povo em exílio que havia perdido tudo. A esperança bíblica não é otimismo ingênuo: é confiança ancorada em quem promete.", tag: "Esperança", type: "citacao", createdAt: daysAgo(47) },
+];

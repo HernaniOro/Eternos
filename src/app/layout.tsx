@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
+import ServiceWorkerRegistrar from "@/shared/components/ServiceWorkerRegistrar";
 import "./globals.css";
 
 const inter = Inter({

@@ -1,4 +1,4 @@
-import { profiles } from "@/data/profiles";
+import { profiles } from "@/features/profiles/profiles";
 
 export function generateStaticParams() {
   return profiles.map((p) => ({ id: p.id }));

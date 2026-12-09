@@ -1,12 +1,17 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import type { UserState } from "@/data/types";
+import type { UserState } from "@/shared/types";
 
 afterEach(() => vi.restoreAllMocks());
 
-const algorithm = () => import("@/lib/algorithm");
+const algorithm = async () => ({
+  ...(await import("@/features/feed/rankFeed")),
+  ...(await import("@/features/refresh/seed")),
+  ...(await import("@/features/profiles/getProfilePosts")),
+  ...(await import("@/features/saves/getSavedPosts")),
+});
 
 async function emptyState(): Promise<UserState> {
-  const { defaultState } = await import("@/lib/storage");
+  const { defaultState } = await import("@/shared/userState");
   return structuredClone(defaultState);
 }
 
@@ -23,7 +28,7 @@ describe("feed", () => {
 
   test("lists the 546 top-level posts and no replies", async () => {
     const { rankFeed } = await algorithm();
-    const { posts } = await import("@/data/posts");
+    const { posts } = await import("@/features/messages/posts");
     const feed = rankFeed(await emptyState());
     expect(feed).toHaveLength(546);
     expect(feed.filter((p) => p.replyTo)).toEqual([]);
@@ -64,7 +69,7 @@ describe("feed", () => {
 
   test("saving a post lifts its author in the feed", async () => {
     const { rankFeed } = await algorithm();
-    const { toggleSave } = await import("@/lib/storage");
+    const { toggleSave } = await import("@/features/saves/toggleSave");
     const before = ids(rankFeed(await emptyState()));
     const after = ids(rankFeed(toggleSave("aq-02")));
     expect(after.indexOf("aq-01")).toBeLessThan(before.indexOf("aq-01"));

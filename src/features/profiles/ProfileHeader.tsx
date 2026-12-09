@@ -1,8 +1,9 @@
 "use client";
 
-import { Profile } from "@/data/types";
+import FollowButton from "@/features/follows/FollowButton";
+import { Profile } from "./types";
 import Avatar from "./Avatar";
-import { avatarCredits } from "@/data/avatars/credits";
+import { avatarCredits } from "./avatars/credits";
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -30,16 +31,7 @@ export default function ProfileHeader({
           <div className="relative border-4 border-black rounded-full">
             <Avatar profile={profile} size="lg" />
           </div>
-          <button
-            onClick={onToggleFollow}
-            className={`px-5 py-2 text-sm font-bold rounded-full transition-colors ${
-              isFollowing
-                ? "border border-zinc-600 text-zinc-100 hover:border-red-500 hover:text-red-500"
-                : "bg-zinc-100 text-black hover:bg-zinc-300"
-            }`}
-          >
-            {isFollowing ? "Seguindo" : "Seguir"}
-          </button>
+          <FollowButton isFollowing={isFollowing} onToggle={onToggleFollow} placement="header" />
         </div>
 
         {/* Info */}

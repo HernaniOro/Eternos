@@ -133,7 +133,7 @@ describe("Salvos", () => {
   });
 
   test("unsaving the last post brings back the empty message", async () => {
-    const { toggleSave } = await import("@/lib/storage");
+    const { toggleSave } = await import("@/features/saves/toggleSave");
     toggleSave("aq-01");
     const { default: SavedPage } = await import("@/app/saved/page");
     const { container } = render(<SavedPage />);

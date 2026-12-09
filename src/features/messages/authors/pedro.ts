@@ -1,0 +1,23 @@
+import type { Post } from "../types";
+import { daysAgo } from "../daysAgo";
+
+export const pedroPosts: Post[] = [
+  { id: "pe-01", authorId: "pedro", content: "Eu disse que morreria por ele. Horas depois, neguei três vezes. Não por maldade — por medo. Se você acha que nunca faria isso, é porque ainda não foi testado.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(0) },
+  { id: "pe-02", authorId: "pedro", content: "Ele me perguntou três vezes: \"Tu me amas?\" Uma para cada negação. Não era crueldade — era restauração. O perdão não apaga o passado; redime-o.", tag: "Perdão", type: "micro-argumento", createdAt: daysAgo(6) },
+  { id: "pe-03", authorId: "pedro", content: "Eu quis impedir que ele fosse preso — e ele me chamou de Satanás. Porque a proteção que nasce do medo, e não do amor, pode ser o maior obstáculo ao bem.", tag: "Prudência", type: "micro-argumento", createdAt: daysAgo(12) },
+  { id: "pe-04", authorId: "pedro", content: "Eu vi ele andar sobre a água e pedi para ir também. Andei. Afundei quando olhei para a tempestade em vez de olhar para ele. A fé funciona enquanto o olhar está no lugar certo.", tag: "Fé", type: "micro-argumento", createdAt: daysAgo(18) },
+  { id: "pe-05", authorId: "pedro", content: "Estai sempre prontos a dar razão da vossa esperança a todo aquele que a pedir. Não disse razão da vossa fúria ou da vossa superioridade. Razão da vossa esperança.", tag: "Esperança", type: "citacao", createdAt: daysAgo(24) },
+  { id: "pe-06", authorId: "pedro", content: "Judas e eu fizemos a mesma coisa: traímos. A diferença? Eu voltei. Ele não. A queda não define — a recusa de levantar é que define.", tag: "Perseverança", type: "micro-argumento", createdAt: daysAgo(3) },
+  { id: "pe-07", authorId: "pedro", content: "Eu era pescador. Não sabia nada de teologia. Ele não escolheu os melhores — escolheu os disponíveis. A graça não precisa de currículo; precisa de \"sim\".", tag: "Humildade", type: "micro-argumento", createdAt: daysAgo(9) },
+  { id: "pe-08", authorId: "pedro", content: "No Pentecostes, falei a três mil pessoas. Eu — o mesmo que tremeu diante de uma serva. A diferença não fui eu. Foi o Espírito. A fortaleza que não tive, foi-me dada.", tag: "Graça", type: "micro-argumento", createdAt: daysAgo(15) },
+  { id: "pe-09", authorId: "pedro", content: "Ele me disse: \"Apascenta as minhas ovelhas.\" Não disse governa. Não disse controla. Disse apascenta — alimenta, protege, guia. A autoridade é pastoreio, não domínio.", tag: "Liderar", type: "micro-argumento", createdAt: daysAgo(21) },
+  { id: "pe-10", authorId: "pedro", content: "Pedi para ser crucificado de cabeça para baixo. Não por masoquismo — por humildade. Eu não era digno de morrer como ele morreu. Mas morrer por ele? Para isso a graça me bastou.", tag: "Fortaleza", type: "micro-argumento", createdAt: daysAgo(27) },
+];
+
+export const pedroMorePosts: Post[] = [
+  { id: "pe-11", authorId: "pedro", content: "Eu disse: 'Tu és o Cristo.' Minutos depois, ele disse: 'Vai para trás de mim, Satanás.' O mesmo homem, no mesmo dia. A iluminação espiritual não elimina o erro — só o torna mais visível ao lado da verdade.", tag: "Humildade", type: "micro-argumento", createdAt: daysAgo(33) },
+  { id: "pe-12", authorId: "pedro", content: "Andei sobre as águas. Por alguns passos. Depois olhei para as ondas — e afundei. A fé não é anestesia do medo; é a decisão de mover os pés antes que o medo chegue. O momento em que olhei para o perigo em vez de para Ele, foi o momento da queda.", tag: "Fé", type: "micro-argumento", createdAt: daysAgo(34) },
+  { id: "pe-13", authorId: "pedro", content: "Três perguntas de restauração correspondendo às três negações. Não me perdoou em silêncio — me restaurou em voz alta, diante dos outros. O perdão público desfaz a vergonha pública. Ele sabia que eu precisava da reconstituição, não apenas do esquecimento.", tag: "Perdão", type: "micro-argumento", createdAt: daysAgo(35) },
+  { id: "pe-14", authorId: "pedro", content: "Sede sobres e vigilantes: o diabo, como leão que ruge, anda em derredor procurando alguém para devorar. Resistam-lhe, firmes na fé. Não é metáfora poética — é descrição funcional de como o vício opera: circunda antes de atacar.", tag: "Fortaleza", type: "citacao", createdAt: daysAgo(36) },
+  { id: "pe-15", authorId: "pedro", content: "A pedra que os construtores rejeitaram tornou-se a pedra angular. Eu me chamo Pedra pelo jogo de linguagem que Ele fez. Mas a pedra angular não sou eu — é Ele. Eu sou apenas a pedra que aprendeu a apoiar-se nela.", tag: "Humildade", type: "micro-argumento", createdAt: daysAgo(37) },
+];

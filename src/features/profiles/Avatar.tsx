@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Profile } from "@/data/types";
-import { avatarPhotos } from "@/data/avatars";
+import { Profile } from "./types";
+import { avatarPhotos } from "./avatars";
 
 export default function Avatar({
   profile,

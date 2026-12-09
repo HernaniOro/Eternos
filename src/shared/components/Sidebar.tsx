@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { refreshSeed } from "@/lib/algorithm";
+import { refreshSeed } from "@/features/refresh/seed";
 
 function HomeIcon({ filled }: { filled?: boolean }) {
   if (filled) {

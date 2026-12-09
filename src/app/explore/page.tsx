@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import Sidebar from "@/components/Sidebar";
-import Avatar from "@/components/Avatar";
-import { profiles } from "@/data/profiles";
-import { UserState } from "@/data/types";
-import { getUserState, toggleFollow, defaultState } from "@/lib/storage";
+import { useState, useCallback } from "react";
 import Link from "next/link";
+import Sidebar from "@/shared/components/Sidebar";
+import { useUserState } from "@/shared/useUserState";
+import Avatar from "@/features/profiles/Avatar";
+import { profiles } from "@/features/profiles/profiles";
+import FollowButton from "@/features/follows/FollowButton";
+import { toggleFollow } from "@/features/follows/toggleFollow";
 
 const categories = [
   { key: "all", label: "Todos" },
@@ -19,18 +20,12 @@ const categories = [
 ];
 
 export default function ExplorePage() {
-  const [userState, setUserState] = useState<UserState>(defaultState);
+  const { userState, setUserState, mounted } = useUserState();
   const [filter, setFilter] = useState("all");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setUserState(getUserState());
-    setMounted(true);
-  }, []);
 
   const handleToggleFollow = useCallback((profileId: string) => {
     setUserState(toggleFollow(profileId));
-  }, []);
+  }, [setUserState]);
 
   const filtered =
     filter === "all"
@@ -89,16 +84,11 @@ export default function ExplorePage() {
                     {profile.bio}
                   </p>
                 </div>
-                <button
-                  onClick={() => handleToggleFollow(profile.id)}
-                  className={`px-4 py-1.5 text-sm font-bold rounded-full transition-colors shrink-0 ${
-                    isFollowing
-                      ? "border border-zinc-600 text-zinc-100 hover:border-red-500 hover:text-red-500"
-                      : "bg-zinc-100 text-black hover:bg-zinc-300"
-                  }`}
-                >
-                  {isFollowing ? "Seguindo" : "Seguir"}
-                </button>
+                <FollowButton
+                  isFollowing={isFollowing}
+                  onToggle={() => handleToggleFollow(profile.id)}
+                  placement="list"
+                />
               </div>
             );
           })}
