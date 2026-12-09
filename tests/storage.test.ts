@@ -8,7 +8,7 @@ const storage = async () => ({
   ...(await import("@/features/shares/recordShare")),
   ...(await import("@/features/hide/hidePost")),
   ...(await import("@/features/follows/toggleFollow")),
-  ...(await import("@/features/profiles/recordProfileClick")),
+  ...(await import("@/features/feed/recordProfileClick")),
 });
 
 describe("reading the saved state", () => {

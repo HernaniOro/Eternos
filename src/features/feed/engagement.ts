@@ -1,4 +1,5 @@
-import { EngagementEvent, UserState } from "./types";
+import { UserState } from "@/shared/types";
+import { EngagementEvent } from "./types";
 import { posts as allPosts } from "@/features/messages/posts";
 
 // ── Engagement weights (Twitter-inspired) ──

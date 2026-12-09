@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import Sidebar from "@/shared/components/Sidebar";
 import { useUserState } from "@/shared/useUserState";
-import FeedList from "@/features/feed/FeedList";
+import FeedList from "@/features/messages/FeedList";
 import { toggleLike } from "@/features/likes/toggleLike";
 import { toggleSave } from "@/features/saves/toggleSave";
 import { getSavedPosts } from "@/features/saves/getSavedPosts";

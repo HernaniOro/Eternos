@@ -1,6 +1,6 @@
 import { UserState } from "@/shared/types";
 import { getUserState, setUserState } from "@/shared/userState";
-import { logEngagement } from "@/shared/engagement";
+import { logEngagement } from "@/features/feed/engagement";
 
 export function toggleLike(postId: string): UserState {
   let state = getUserState();

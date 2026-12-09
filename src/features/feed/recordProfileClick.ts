@@ -1,6 +1,6 @@
 import { UserState } from "@/shared/types";
 import { getUserState, setUserState } from "@/shared/userState";
-import { appendEngagement, ENGAGEMENT_WEIGHTS } from "@/shared/engagement";
+import { appendEngagement, ENGAGEMENT_WEIGHTS } from "./engagement";
 
 export function recordProfileClick(profileId: string): UserState {
   const state = getUserState();

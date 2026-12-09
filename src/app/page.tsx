@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Sidebar from "@/shared/components/Sidebar";
 import RightPanel from "@/features/follows/RightPanel";
-import FeedList from "@/features/feed/FeedList";
+import FeedList from "@/features/messages/FeedList";
 import { Post } from "@/features/messages/types";
 import { getUserState } from "@/shared/userState";
 import { useUserState } from "@/shared/useUserState";

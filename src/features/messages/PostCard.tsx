@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { UserState } from "@/shared/types";
-import { timeAgo } from "@/shared/timeago";
+import { timeAgo } from "./timeago";
 import { Profile } from "@/features/profiles/types";
 import Avatar from "@/features/profiles/Avatar";
 import LikeButton from "@/features/likes/LikeButton";
