@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import type { UserState } from "@/shared/types";
 
+// Guardrail: records the feed, refresh, profile posts and saved posts as they
+// behave, so a change underneath cannot alter them unnoticed.
+
 afterEach(() => vi.restoreAllMocks());
 
 const algorithm = async () => ({
@@ -11,8 +14,8 @@ const algorithm = async () => ({
 });
 
 async function emptyState(): Promise<UserState> {
-  const { defaultState } = await import("@/shared/userState");
-  return structuredClone(defaultState);
+  const { emptyUserState } = await import("@/shared/userState");
+  return emptyUserState();
 }
 
 const ids = (posts: { id: string }[]) => posts.map((p) => p.id);

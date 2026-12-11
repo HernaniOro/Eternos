@@ -3,7 +3,6 @@
 import { useEffect, useCallback, use } from "react";
 import { useRouter } from "next/navigation";
 import Sidebar from "@/shared/components/Sidebar";
-import { emptyUserState } from "@/shared/userState";
 import { useUserState } from "@/shared/useUserState";
 import FeedList from "@/features/messages/FeedList";
 import ProfileHeader from "@/features/profiles/ProfileHeader";
@@ -24,7 +23,7 @@ export default function ProfilePage({
   const router = useRouter();
   const profile = profiles.find((p) => p.id === id);
 
-  const { userState, setUserState, mounted } = useUserState(emptyUserState());
+  const { userState, setUserState, mounted } = useUserState();
 
   useEffect(() => {
     // Record profile click (Twitter: 12.0 weight — "Good Profile Click")

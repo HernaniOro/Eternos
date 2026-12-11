@@ -3,18 +3,17 @@ import { describe, expect, test, vi } from "vitest";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { storedState } from "./helpers";
 
+// Guardrail: records the screens as they behave, so a change underneath cannot
+// alter them unnoticed. The tests named "the first ... on a phone with nothing
+// saved" are regression tests: that first tap must show on screen, not only
+// reach the saved record.
+
 const articles = (c: HTMLElement) => [...c.querySelectorAll("article")];
 const authorOf = (a: Element) =>
   a.querySelector('a[href^="/profile/"]')!.getAttribute("href");
 // Action row of a post card: like, save, share, hide.
 const actions = (a: Element) =>
   [...a.querySelectorAll(".flex.items-center.gap-8 button")] as HTMLElement[];
-
-// On a phone with no saved record the app hands out its shared default object,
-// mutates it and sets it back as the same reference, so React skips the
-// re-render (ETER follow-up). Seeding a record keeps these tests on the
-// behaviour a returning user sees.
-const returningUser = () => localStorage.setItem("eternos-user", "{}");
 
 async function home() {
   const { default: HomePage } = await import("@/app/page");
@@ -52,8 +51,7 @@ describe("Início", () => {
     expect(within(withReplies as HTMLElement).getByRole("button", { name: "Fechar respostas" })).toBeTruthy();
   });
 
-  test("liking a post fills the heart, stores the like and unliking clears it", async () => {
-    returningUser();
+  test("the first like on a phone with nothing saved fills the heart and stores it, and unliking clears it", async () => {
     const { container } = await home();
     const heart = () => actions(articles(container)[0])[0];
     expect(heart().querySelector("svg.fill-rose-500")).toBeNull();
@@ -65,11 +63,12 @@ describe("Início", () => {
     expect(storedState().liked).toEqual([]);
   });
 
-  test("saving a post stores it and it appears on Salvos", async () => {
+  test("the first save on a phone with nothing saved fills the bookmark, stores it and it appears on Salvos", async () => {
     const first = await home();
     const post = articles(first.container)[0];
     const content = post.querySelector("p")!.textContent!;
     fireEvent.click(actions(post)[1]);
+    expect(actions(post)[1].querySelector("svg.fill-blue-500")).not.toBeNull();
     expect(storedState().saved).toEqual(["jc-01"]);
     first.unmount();
 
@@ -157,8 +156,7 @@ describe("Explorar", () => {
     expect(container.textContent).not.toContain("Aristóteles");
   });
 
-  test("Seguir turns into Seguindo and stores the follow, and back", async () => {
-    returningUser();
+  test("the first Seguir on a phone with nothing saved turns into Seguindo and stores the follow, and back", async () => {
     const { default: ExplorePage } = await import("@/app/explore/page");
     render(<ExplorePage />);
     fireEvent.click(screen.getAllByRole("button", { name: "Seguir" })[0]);

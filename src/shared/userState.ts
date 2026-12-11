@@ -17,19 +17,18 @@ export function emptyUserState(): UserState {
   };
 }
 
-// Handed out as-is when nothing is saved, so every reader shares one object.
-export const defaultState: UserState = emptyUserState();
-
+// Every read returns its own object: the actions change what they read in
+// place and hand it to React, which only redraws for a new object.
 export function getUserState(): UserState {
-  if (typeof window === "undefined") return defaultState;
+  if (typeof window === "undefined") return emptyUserState();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState;
+    if (!raw) return emptyUserState();
     const parsed = JSON.parse(raw);
     // Merge with defaults for backwards compatibility
-    return { ...defaultState, ...parsed };
+    return { ...emptyUserState(), ...parsed };
   } catch {
-    return defaultState;
+    return emptyUserState();
   }
 }
 
