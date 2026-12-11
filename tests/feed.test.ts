@@ -17,6 +17,12 @@ async function emptyState(): Promise<UserState> {
 
 const ids = (posts: { id: string }[]) => posts.map((p) => p.id);
 
+// Every place where a post follows another from the same author, as "first+second".
+const sameAuthorNeighbours = (feed: { id: string; authorId: string }[]) =>
+  feed.flatMap((p, i) =>
+    i > 0 && feed[i - 1].authorId === p.authorId ? [`${feed[i - 1].id}+${p.id}`] : []
+  );
+
 describe("feed", () => {
   test("for seed 12345 and an empty phone the feed starts with these ten posts", async () => {
     const { rankFeed } = await algorithm();
@@ -55,7 +61,8 @@ describe("feed", () => {
     const { rankFeed } = await algorithm();
     const state = { ...(await emptyState()), following: ["aquinas", "agostinho"] };
     const feed = ids(rankFeed(state));
-    expect(feed.slice(0, 3)).toEqual(["ag-01", "aq-01", "jc-01"]);
+    // Their two newest posts, with the best post from the others between them.
+    expect(feed.slice(0, 3)).toEqual(["ag-01", "jc-01", "aq-01"]);
   });
 
   test("a followed author has more posts in the top 40 than an unfollowed one", async () => {
@@ -73,6 +80,51 @@ describe("feed", () => {
     const before = ids(rankFeed(await emptyState()));
     const after = ids(rankFeed(toggleSave("aq-02")));
     expect(after.indexOf("aq-01")).toBeLessThan(before.indexOf("aq-01"));
+  });
+});
+
+// The ranking's two ordering rules, which have to hold on the order a reader
+// sees, after the session shuffle: never two posts in a row from one author,
+// and half of the feed from followed authors while both kinds last.
+describe("feed rules after the shuffle", () => {
+  test("no author appears twice in a row, on this seed and after five refreshes", async () => {
+    const { rankFeed, refreshSeed } = await algorithm();
+    const state = await emptyState();
+    expect(sameAuthorNeighbours(rankFeed(state))).toEqual([]);
+    for (const roll of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      vi.spyOn(Math, "random").mockReturnValue(roll);
+      refreshSeed();
+      expect(sameAuthorNeighbours(rankFeed(state))).toEqual([]);
+    }
+  });
+
+  test("following Aquinas and Jesus, ten of the first twenty posts are theirs", async () => {
+    const { rankFeed } = await algorithm();
+    const following = ["aquinas", "cristo"];
+    const feed = rankFeed({ ...(await emptyState()), following });
+    const theirs = feed.slice(0, 20).filter((p) => following.includes(p.authorId));
+    expect(theirs).toHaveLength(10);
+  });
+
+  test("following reorders the same posts and still puts no author twice in a row", async () => {
+    const { rankFeed } = await algorithm();
+    const base = await emptyState();
+    const feed = rankFeed({ ...base, following: ["aquinas", "cristo"] });
+    expect(sameAuthorNeighbours(feed)).toEqual([]);
+    expect(ids(feed).sort()).toEqual(ids(rankFeed(base)).sort());
+  });
+
+  test("the rule holds down to the last post, where one author's posts are the only ones left", async () => {
+    // Aquinas wrote two of the ten oldest posts (aq-44, aq-45). Following the
+    // eight authors of the other eight leaves those two at the very bottom.
+    const { rankFeed } = await algorithm();
+    const following = [
+      "nietzsche", "evagrio", "cicero", "jeremias", "newton", "lemaitre", "wittgenstein", "mises",
+    ];
+    const feed = rankFeed({ ...(await emptyState()), following });
+    expect(sameAuthorNeighbours(feed)).toEqual([]);
+    const [secondOldest, , oldest] = ids(feed).slice(-3);
+    expect([secondOldest, oldest]).toEqual(["aq-44", "aq-45"]);
   });
 });
 
@@ -95,7 +147,7 @@ describe("refresh", () => {
     expect([...after].sort()).toEqual([...before].sort());
   });
 
-  test("a stored seed is reused, a missing one is created and stored", async () => {
+  test("a missing seed is created and stored", async () => {
     sessionStorage.clear();
     vi.spyOn(Math, "random").mockReturnValue(0.25);
     const { rankFeed } = await algorithm();

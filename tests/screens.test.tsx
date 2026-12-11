@@ -101,6 +101,17 @@ describe("Início", () => {
     expect(storedState().hidden).toEqual(["jc-01"]);
   });
 
+  test("hiding the post between two from the one followed author leaves no author twice in a row", async () => {
+    localStorage.setItem("eternos-user", JSON.stringify({ following: ["aquinas"] }));
+    const { container } = await home();
+    const authors = () => articles(container).map(authorOf);
+    expect(authors().slice(0, 3)).toEqual(["/profile/aquinas", "/profile/cristo", "/profile/aquinas"]);
+    fireEvent.click(actions(articles(container)[1])[3]);
+    const after = authors();
+    expect(after).toHaveLength(545);
+    expect(after.filter((author, i) => author === after[i - 1])).toEqual([]);
+  });
+
   test("following from the side panel stores the follow and re-ranks the feed", async () => {
     const { container } = await home();
     const panel = screen.getByRole("heading", { name: "Quem seguir" }).parentElement!;
