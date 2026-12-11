@@ -44,7 +44,9 @@ export default function HomePage() {
   const handleHide = useCallback((postId: string) => {
     const newState = hidePost(postId);
     setUserState(newState);
-    setFeed((prev) => prev.filter((p) => p.id !== postId));
+    // Ranked again, not cut from the list, so the posts around the gap
+    // still follow the feed's ordering rules.
+    setFeed(rankFeed(newState));
   }, [setUserState]);
 
   const handleToggleFollow = useCallback((profileId: string) => {
