@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { UserState } from "./types";
-import { defaultState, getUserState } from "./userState";
+import { emptyUserState, getUserState } from "./userState";
 
 /** The saved state of the phone, available once the page has mounted. */
-export function useUserState(initial: UserState = defaultState) {
-  const [userState, setUserState] = useState<UserState>(initial);
+export function useUserState() {
+  const [userState, setUserState] = useState<UserState>(emptyUserState);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

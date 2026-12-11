@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { STORAGE_KEY, storedState } from "./helpers";
 
+// Guardrail: records what the app writes to the saved record as it stands, so
+// a change underneath cannot alter it unnoticed.
+
 const storage = async () => ({
   ...(await import("@/shared/userState")),
   ...(await import("@/features/likes/toggleLike")),
@@ -11,13 +14,32 @@ const storage = async () => ({
   ...(await import("@/features/feed/recordProfileClick")),
 });
 
+const EMPTY = {
+  following: [], liked: [], saved: [], shared: [], hidden: [],
+  authorEngagement: {}, tagAffinity: {}, engagementLog: [],
+};
+
 describe("reading the saved state", () => {
   test("a phone with nothing saved reads the empty state", async () => {
     const { getUserState } = await storage();
-    expect(getUserState()).toEqual({
-      following: [], liked: [], saved: [], shared: [], hidden: [],
-      authorEngagement: {}, tagAffinity: {}, engagementLog: [],
-    });
+    expect(getUserState()).toEqual(EMPTY);
+  });
+
+  // Regression: a screen keeps the state it read, so a later action must not
+  // change that same object; React draws only a new one.
+  test("a state read from a phone with nothing saved is not changed by a later like", async () => {
+    const { getUserState, toggleLike } = await storage();
+    const before = getUserState();
+    toggleLike("aq-01");
+    expect(before).toEqual(EMPTY);
+  });
+
+  test("a state read from an older-version record is not changed by a later hide", async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ liked: ["aq-01"], following: ["aquinas"] }));
+    const { getUserState, hidePost } = await storage();
+    const before = getUserState();
+    hidePost("aq-02");
+    expect(before.hidden).toEqual([]);
   });
 
   test("a record from an older version gets the missing fields filled in", async () => {
