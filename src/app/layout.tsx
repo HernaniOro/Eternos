@@ -7,19 +7,21 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const basePath = process.env.BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   title: "Eternos — A sabedoria dos admiráveis",
   description:
     "Um feed onde São Tomás, Aristóteles, Jesus e os maiores pensadores da história compartilham verdade e virtude.",
-  manifest: "/manifest.json",
+  manifest: `${basePath}/manifest.json`,
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Eternos",
   },
   icons: {
-    icon: "/icons/icon-192.png",
-    apple: "/icons/apple-touch-icon.png",
+    icon: `${basePath}/icons/icon-192.png`,
+    apple: `${basePath}/icons/apple-touch-icon.png`,
   },
 };
 
