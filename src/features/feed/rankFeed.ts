@@ -46,7 +46,6 @@ import { UserState } from "@/shared/types";
 
 const HALF_LIFE_MS = 6 * 60 * 60 * 1000; // 6 hours (Twitter uses 6h, not 7d)
 const IN_NETWORK_RATIO = 0.5; // Twitter targets 50/50 in/out balance
-const MAX_CONSECUTIVE_SAME_AUTHOR = 1; // Author diversity: never two in a row
 const REAL_GRAPH_DECAY_MS = 7 * 24 * 60 * 60 * 1000; // Real Graph decays over 7 days
 
 // ── STAGE 1: CANDIDATE SCORING ──
@@ -160,69 +159,48 @@ function scorePost(post: Post, userState: UserState): ScoredPost {
 
 // ── STAGE 2: HEURISTIC FILTERS ──
 
-function applyAuthorDiversity(scored: ScoredPost[]): ScoredPost[] {
+function applyHeuristics(ranked: ScoredPost[]): ScoredPost[] {
   /**
-   * Twitter rule: no too-many consecutive tweets from one author.
-   * We cap at MAX_CONSECUTIVE_SAME_AUTHOR.
+   * Twitter's two ordering rules, kept together position by position,
+   * because arranging for one after the other undoes the first:
+   *   - Network balance: ~50/50 in-network vs out-of-network while both last.
+   *   - Author diversity: never two posts in a row from one author.
+   * Each position takes the best-ranked post that keeps both.
    */
-  const result: ScoredPost[] = [];
-  const deferred: ScoredPost[] = [];
-
-  for (const item of scored) {
-    // Count consecutive posts from same author at the end of result
-    let consecutive = 0;
-    for (let i = result.length - 1; i >= 0; i--) {
-      if (result[i].post.authorId === item.post.authorId) {
-        consecutive++;
-      } else {
-        break;
-      }
-    }
-
-    if (consecutive >= MAX_CONSECUTIVE_SAME_AUTHOR) {
-      deferred.push(item);
-    } else {
-      result.push(item);
-    }
+  const inNetwork = ranked.filter((s) => s.isInNetwork);
+  const outNetwork = ranked.filter((s) => !s.isInNetwork);
+  const postsLeft = new Map<string, number>();
+  for (const { post } of ranked) {
+    postsLeft.set(post.authorId, (postsLeft.get(post.authorId) || 0) + 1);
   }
 
-  // Append deferred posts at the end
-  return [...result, ...deferred];
-}
-
-function applyNetworkBalance(scored: ScoredPost[]): ScoredPost[] {
-  /**
-   * Twitter enforces ~50/50 in-network vs out-of-network.
-   * We interleave to approximate this ratio.
-   */
-  const inNetwork = scored.filter((s) => s.isInNetwork);
-  const outNetwork = scored.filter((s) => !s.isInNetwork);
-
-  // If user follows nobody, just return all
-  if (inNetwork.length === 0) return scored;
-  if (outNetwork.length === 0) return scored;
-
   const result: ScoredPost[] = [];
-  let inIdx = 0;
-  let outIdx = 0;
   let inCount = 0;
-  let outCount = 0;
+  let lastAuthor = "";
 
-  while (inIdx < inNetwork.length || outIdx < outNetwork.length) {
-    const total = inCount + outCount || 1;
-    const currentInRatio = inCount / total;
+  while (result.length < ranked.length) {
+    const left = ranked.length - result.length;
+    // An author holding more than half of what is left goes now: any other
+    // pick leaves two of their posts side by side further down.
+    const crowding = [...postsLeft].find(([, count]) => count > left / 2)?.[0];
+    const fits = (s: ScoredPost) =>
+      s.post.authorId !== lastAuthor &&
+      (!crowding || crowding === lastAuthor || s.post.authorId === crowding);
 
-    // Pick from whichever pool is under-represented
-    if (currentInRatio < IN_NETWORK_RATIO && inIdx < inNetwork.length) {
-      result.push(inNetwork[inIdx++]);
-      inCount++;
-    } else if (outIdx < outNetwork.length) {
-      result.push(outNetwork[outIdx++]);
-      outCount++;
-    } else if (inIdx < inNetwork.length) {
-      result.push(inNetwork[inIdx++]);
-      inCount++;
-    }
+    // The pool behind its share of the positions, this one included, goes first
+    const inDue = inCount < IN_NETWORK_RATIO * (result.length + 1);
+    const candidates = inDue
+      ? [...inNetwork, ...outNetwork]
+      : [...outNetwork, ...inNetwork];
+    // Nothing fits only when every post left is from the last author
+    const next = candidates.find(fits) ?? candidates[0];
+
+    const pool = next.isInNetwork ? inNetwork : outNetwork;
+    pool.splice(pool.indexOf(next), 1);
+    postsLeft.set(next.post.authorId, postsLeft.get(next.post.authorId)! - 1);
+    result.push(next);
+    if (next.isInNetwork) inCount++;
+    lastAuthor = next.post.authorId;
   }
 
   return result;
@@ -234,11 +212,11 @@ export function rankFeed(userState: UserState): Post[] {
   /**
    * Full pipeline:
    * 1. Score all posts (Heavy Ranker equivalent)
-   * 2. Sort by score
-   * 3. Filter hidden posts
-   * 4. Apply author diversity (no spam from one author)
-   * 5. Apply network balance (50/50 in/out when possible)
-   * 6. Add small jitter for freshness on reload
+   * 2. Filter hidden posts
+   * 3. Add jitter for freshness on reload
+   * 4. Sort by score
+   * 5. Apply network balance (50/50 in/out when possible) and
+   *    author diversity (no spam from one author)
    */
 
   // Stage 1: Score — exclude reply posts (they appear as dropdowns under parent)
@@ -248,17 +226,6 @@ export function rankFeed(userState: UserState): Post[] {
 
   // Filter out hidden
   scored = scored.filter((s) => !userState.hidden.includes(s.post.id));
-
-  // Sort by score (descending)
-  scored.sort((a, b) => b.score - a.score);
-
-  // Stage 2: Heuristics
-  scored = applyAuthorDiversity(scored);
-
-  // Only apply network balance if user is following someone
-  if (userState.following.length > 0) {
-    scored = applyNetworkBalance(scored);
-  }
 
   // ── Shuffle jitter ──
   // Strong jitter (±40%) seeded by session + post ID.
@@ -270,8 +237,12 @@ export function rankFeed(userState: UserState): Post[] {
     score: s.score * (0.6 + seededRandom(s.post.id) * 0.8),
   }));
 
-  // Re-sort after jitter
+  // Sort by score (descending)
   scored.sort((a, b) => b.score - a.score);
+
+  // Stage 2: Heuristics. They run last: sorting again after them would
+  // leave their rules holding only between posts with equal scores.
+  scored = applyHeuristics(scored);
 
   return scored.map((s) => s.post);
 }
