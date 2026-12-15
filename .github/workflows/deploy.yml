@@ -3,9 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # A pull request that edits this workflow builds the site without publishing it.
+  # A pull request that edits this workflow or the Android project builds both without publishing.
   pull_request:
-    paths: [.github/workflows/deploy.yml]
+    paths:
+      - .github/workflows/deploy.yml
+      - android/**
+      - capacitor.config.ts
   workflow_dispatch:
 
 permissions:
@@ -16,7 +19,60 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The APK's version code is the number of commits, which needs the whole history.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run build
+        env:
+          BUILD_TARGET: capacitor
+      - run: npx cap sync android
+      - name: Build the signed APK
+        working-directory: android
+        env:
+          ETERNOS_KEYSTORE_BASE64: ${{ secrets.ETERNOS_KEYSTORE_BASE64 }}
+          ETERNOS_KEYSTORE_PASSWORD: ${{ secrets.ETERNOS_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$ETERNOS_KEYSTORE_BASE64" ] || [ -z "$ETERNOS_KEYSTORE_PASSWORD" ]; then
+            echo "::error::The signing key is missing: this run cannot read the ETERNOS_KEYSTORE_BASE64 and ETERNOS_KEYSTORE_PASSWORD repository secrets."
+            exit 1
+          fi
+          export ETERNOS_KEYSTORE_FILE="$RUNNER_TEMP/eternos.p12"
+          trap 'rm -f "$ETERNOS_KEYSTORE_FILE"' EXIT
+          printf '%s' "$ETERNOS_KEYSTORE_BASE64" | base64 --decode > "$ETERNOS_KEYSTORE_FILE"
+          export ETERNOS_VERSION_CODE="$(git rev-list --count HEAD)"
+          ./gradlew assembleRelease
+          mv app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Eternos.apk"
+      # A different key in the secrets would build an APK that no installed copy accepts as an update.
+      - name: Check the APK carries the project's signing certificate
+        env:
+          SIGNER_SHA256: c4379d9a0ca6791caaffcf6ba0c227f9d93e2fbc5da07a8cbc63504904fec7a4
+        run: |
+          apksigner="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
+          "$apksigner" verify --print-certs Eternos.apk | tee signer.txt
+          grep -q "certificate SHA-256 digest: $SIGNER_SHA256" signer.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eternos-apk
+          path: Eternos.apk
+          if-no-files-found: error
+
   build:
+    # The site carries the APK, so a failed APK build publishes nothing.
+    needs: apk
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +82,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: actions/download-artifact@v8
+        with:
+          name: eternos-apk
+          path: out
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

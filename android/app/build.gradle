@@ -1,14 +1,19 @@
 apply plugin: 'com.android.application'
 
+// Android installs an update only over the same signing key and a version code that has not gone
+// down. The deploy workflow passes both; a build without them comes out unsigned, as version 1.
+def releaseKeystore = System.getenv("ETERNOS_KEYSTORE_FILE")
+def releaseVersionCode = System.getenv("ETERNOS_VERSION_CODE")
+
 android {
     namespace = "com.mirabiles.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.mirabiles.app"
+        applicationId "com.eternos.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode releaseVersionCode ? releaseVersionCode.toInteger() : 1
+        versionName releaseVersionCode ? "1.0.${releaseVersionCode}" : "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +21,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storeType "pkcs12"
+                storePassword System.getenv("ETERNOS_KEYSTORE_PASSWORD")
+                keyAlias "eternos"
+                // A PKCS #12 file protects its key with the file's own password.
+                keyPassword System.getenv("ETERNOS_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (releaseKeystore) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
